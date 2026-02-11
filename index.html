@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Cartita para ti · gatitos y perdón</title>
+    <!-- Fuentes suaves y románticas -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (iconos de gatitos y corazones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 🌸 Estilo cálido, tierno y lleno de gatitos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffb347 0%, #ff8c5a 100%);
+            /* Atardecer melocotón 🧡 */
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 😻 Stickers de gatitos flotando (estilo carita) */
+        .sticker {
+            position: absolute;
+            font-size: 2.5rem;
+            color: rgba(255, 245, 235, 0.75);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            z-index: 5;
+            user-select: none;
+            pointer-events: none;
+            filter: drop-shadow(2px 6px 8px rgba(0,0,0,0.1));
+        }
+
+        .sticker i {
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.08));
+        }
+
+        /* Posiciones variadas para que parezcan esparcidos */
+        .st1 { top: 3%; left: 2%; transform: rotate(-12deg); font-size: 3.2rem; }
+        .st2 { top: 12%; right: 1%; transform: rotate(18deg); font-size: 3.8rem; }
+        .st3 { bottom: 8%; left: 5%; transform: rotate(-6deg); font-size: 3.3rem; }
+        .st4 { bottom: 18%; right: 4%; transform: rotate(22deg); font-size: 4rem; }
+        .st5 { top: 45%; left: 0%; transform: rotate(-18deg); font-size: 3rem; }
+        .st6 { top: 75%; right: 2%; transform: rotate(8deg); font-size: 3.4rem; }
+        .st7 { bottom: 2%; left: 22%; transform: rotate(-9deg); font-size: 2.8rem; }
+        .st8 { top: 82%; left: 12%; transform: rotate(26deg); font-size: 3.1rem; }
+
+        /* 💌 La carta principal, con borde doble y calidez */
+        .card {
+            background: rgba(255, 244, 230, 0.92);
+            backdrop-filter: blur(3px);
+            max-width: 750px;
+            width: 100%;
+            padding: 45px 40px;
+            border-radius: 50px 25px 50px 25px;
+            box-shadow: 0 25px 35px rgba(140, 70, 20, 0.25),
+                        0 0 0 4px #fff6e9,
+                        0 0 0 8px #ffb28b;
+            position: relative;
+            z-index: 15;
+            margin: 25px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Título principal con sombra acaramelada */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.4rem;
+            color: #b34747;
+            margin-bottom: 0;
+            text-shadow: 3px 3px 0 #ffe1c6;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #cc6b4c;
+            margin-bottom: 15px;
+            border-bottom: 3px dashed #ffad8a;
+            padding-bottom: 12px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        /* 🐱 GIF de gatito CENTRADO 🐱 */
+        .gif-central {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0 15px;
+        }
+
+        .gif-central img {
+            max-width: 180px;
+            width: 100%;
+            height: auto;
+            border-radius: 30px 12px 30px 12px;
+            box-shadow: 0 15px 25px rgba(200, 100, 50, 0.3);
+            border: 6px solid #ffe9d4;
+            transition: transform 0.3s ease;
+        }
+
+        .gif-central img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 🌷 Cuerpo de la carta, estilo manuscrito */
+        .message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            line-height: 1.5;
+            color: #5c3e2e;
+            margin: 25px 0 20px;
+            background: rgba(255, 237, 215, 0.7);
+            padding: 30px 28px;
+            border-radius: 40px 12px 40px 12px;
+            box-shadow: inset 0 0 18px #ffdbb5;
+            border: 2px solid #ffe0ba;
+            text-align: left;
+        }
+
+        .message i {
+            color: #ff6b6b;
+            margin: 0 6px;
+        }
+
+        /* Firma, con un corazón que late */
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ac4242;
+            margin-top: 20px;
+            text-align: right;
+            padding-right: 10px;
+            border-top: 2px dotted #ffb28b;
+            padding-top: 20px;
+        }
+
+        .signature i {
+            color: #ff3b3b;
+            font-size: 2rem;
+            animation: latido 1.5s infinite;
+        }
+
+        /* pequeño detalle bajo la firma */
+        .gatitos-pata {
+            font-size: 1.3rem;
+            color: #a55d4b;
+            margin-top: 8px;
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 5px;
+        }
+
+        .footer {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 2.2rem;
+            color: #ff9366;
+        }
+
+        /* ❤️ latidito para el corazón */
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); color: #ff1a1a; }
+            100% { transform: scale(1); }
+        }
+
+        /* responsive para celus */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 22px;
+            }
+            h1 {
+                font-size: 2.6rem;
+            }
+            .message {
+                font-size: 1.5rem;
+                padding: 22px;
+            }
+            .sticker {
+                font-size: 2rem;
+            }
+            .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+                font-size: 2.2rem;
+            }
+            .gif-central img {
+                max-width: 140px;
+            }
+        }
+
+        /* Patitas y corazones decorativos invisibles */
+        .paw-print {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 2rem;
+            color: #a0522d;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌟 BANDADA DE GATITOS STICKERS (por todas partes) 🌟 -->
+    <div class="sticker st1"><i class="fas fa-cat"></i></div>
+    <div class="sticker st2"><i class="fas fa-cat"></i></div>
+    <div class="sticker st3"><i class="fas fa-cat"></i></div>
+    <div class="sticker st4"><i class="fas fa-cat"></i></div>
+    <div class="sticker st5"><i class="fas fa-cat"></i></div>
+    <div class="sticker st6"><i class="fas fa-cat"></i></div>
+    <div class="sticker st7"><i class="fas fa-cat"></i></div>
+    <div class="sticker st8"><i class="fas fa-cat"></i></div>
+    
+    <!-- Corazoncitos flotando (más stickers) -->
+    <div class="sticker" style="top: 18%; left: 12%; font-size: 2rem; color: rgba(255, 120, 120, 0.6);"><i class="fas fa-heart"></i></div>
+    <div class="sticker" style="bottom: 12%; right: 10%; font-size: 2.4rem; color: rgba(255, 140, 140, 0.55);"><i class="fas fa-heart"></i></div>
+    <div class="sticker" style="top: 60%; left: 6%; font-size: 1.8rem; color: rgba(220, 120, 100, 0.5);"><i class="fas fa-heart"></i></div>
+    <div class="sticker" style="bottom: 30%; left: 18%; font-size: 2rem; color: rgba(255, 160, 140, 0.6);"><i class="fas fa-heart"></i></div>
+    <div class="sticker" style="top: 8%; right: 22%; font-size: 2.6rem; color: rgba(255, 100, 100, 0.5);"><i class="fas fa-heart"></i></div>
+
+    <!-- 😺 Sticker extra: un gatito asomándose desde abajo -->
+    <div class="sticker" style="bottom: -2px; left: 48%; font-size: 2.7rem; transform: rotate(3deg); color: rgba(255, 235, 220, 0.8);"><i class="fas fa-cat"></i></div>
+    <!-- y otro desde arriba -->
+    <div class="sticker" style="top: -5px; left: 25%; font-size: 3rem; transform: rotate(-12deg); color: rgba(255, 235, 210, 0.8);"><i class="fas fa-cat"></i></div>
+
+    <!-- 💌 CARTITA PRINCIPAL con el mensaje de perdón 💌 -->
+    <div class="card">
+        <div class="card-content">
+            <h1>🌻 Mi amor 🌻</h1>
+            <span class="subtitle">
+                <i class="fas fa-paw"></i>  Mi microbio 🥺  <i class="fas fa-paw"></i>
+            </span>
+        
+            <div class="message">
+                <i class="fas fa-quote-left" style="font-size: 1.5rem; opacity: 0.6;"></i> 
+                &nbsp;Sé que estás enojada por el malentendido, y desde el fondo de mi corazón te pido perdón.  
+                Nunca fue mi intención hacerte sentir así. Eres lo más bonito que tengo, y tu enfado me duele, pero lo entiendo.  
+                <br><br>
+                <!-- 🐱✨ GIF DE GATITO CENTRADO (desde cataas) ✨🐱 -->
+            <div class="gif-central">
+                <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDc5emxpMThrZDMzZWo1ejBzZWNpMTR6NW1yNDEwOHU3MTg3bTE3OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/YaPIy7k7vwdiWZN0pb/giphy.gif" alt="Gatito animado tierno" title="¡Un gatito para ti! 🐈💖">
+            </div>
+                🐱😿💕 Estos gatitos vinieron conmigo a decirte que lo siento mucho, que te amo y que ningún malentendido puede apagar lo que siento por ti.  
+                Ojalá estas letras y sus bigotes te saquen una sonrisa.  
+                <i class="fas fa-quote-right" style="font-size: 1.5rem; opacity: 0.6; float: right;"></i>
+            </div>
+            
+            <div class="signature">
+                Siempre tuyo, <br>
+                Tu novio  <i class="fas fa-heart"></i>
+                <!-- 🐱✨ GIF DE GATITO CENTRADO (desde cataas) ✨🐱 -->
+            <div class="gif-central">
+                <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmJ1eTc5OTdjandoYjQyN2JhdzM3dTdyMGNubjkwdjhuanhodGw5byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4V3RuU0zSq1SC8Hh4x/giphy.gif" alt="Gatito animado tierno" title="¡Un gatito para ti! 🐈💖">
+                <div class="gatitos-pata">
+                    🐾  Te amo, cometi el peor de los errores ayer, y por eso estoy muy arrempetido  🐾
+                </div>
+            </div>
+            
+            <div class="footer">
+                <i class="fas fa-cat"></i>   <i class="fas fa-heart" style="color: #ff6b6b;"></i>   <i class="fas fa-cat"></i>
+                <i class="fas fa-paw" style="color: #c28b7b;"></i>   <i class="fas fa-cat"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Un par de gatitos extra escondidos (porque nunca sobran) -->
+    <div class="sticker" style="top: 38%; right: 7%; font-size: 2.5rem; transform: rotate(25deg); opacity: 0.7;"><i class="fas fa-cat"></i></div>
+    <div class="sticker" style="bottom: 22%; left: 3%; font-size: 2.2rem; transform: rotate(-8deg); opacity: 0.7;"><i class="fas fa-cat"></i></div>
+
+</body>
+</html>
